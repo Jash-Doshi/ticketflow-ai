@@ -1,17 +1,21 @@
+import json
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.auth import get_current_user, require_agent
 from app.database import get_db
-from app.models import Ticket, User
+from app.models import RagLog, Ticket, User
 from app.schemas import (
+    DraftReplyOut,
     PaginatedTickets,
+    RagLogOut,
     TicketCategory,
     TicketCreate,
     TicketOut,
     TicketStatus,
     TicketStatusUpdate,
 )
+from app.services.rag import generate_grounded_reply
 
 router = APIRouter(prefix="/tickets", tags=["tickets"])
 
@@ -96,3 +100,70 @@ def update_ticket_status(
     db.commit()
     db.refresh(ticket)
     return ticket
+
+
+@router.post("/{ticket_id}/draft-reply", response_model=DraftReplyOut)
+def draft_ticket_reply(
+    ticket_id: int,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_agent),
+):
+    ticket = db.query(Ticket).filter(Ticket.id == ticket_id).first()
+    if not ticket:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found")
+
+    try:
+        result = generate_grounded_reply(ticket.subject, ticket.description)
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(exc),
+        )
+
+    rag_log = RagLog(
+        ticket_id=ticket.id,
+        draft_reply=result["draft_reply"],
+        sources=json.dumps(result["sources"]),
+        escalated=result["escalated"],
+        latency_ms=result["latency_ms"],
+    )
+    db.add(rag_log)
+    db.commit()
+
+    return DraftReplyOut(
+        ticket_id=ticket.id,
+        draft_reply=result["draft_reply"],
+        escalated=result["escalated"],
+        sources=result["sources"],
+        latency_ms=result["latency_ms"],
+    )
+
+
+@router.get("/{ticket_id}/drafts", response_model=list[RagLogOut])
+def list_ticket_drafts(
+    ticket_id: int,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_agent),
+):
+    ticket = db.query(Ticket).filter(Ticket.id == ticket_id).first()
+    if not ticket:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found")
+
+    logs = (
+        db.query(RagLog)
+        .filter(RagLog.ticket_id == ticket_id)
+        .order_by(RagLog.created_at.desc())
+        .all()
+    )
+    return [
+        RagLogOut(
+            id=log.id,
+            ticket_id=log.ticket_id,
+            draft_reply=log.draft_reply,
+            escalated=log.escalated,
+            sources=json.loads(log.sources),
+            latency_ms=log.latency_ms,
+            created_at=log.created_at,
+        )
+        for log in logs
+    ]

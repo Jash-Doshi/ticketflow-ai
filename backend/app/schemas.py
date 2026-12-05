@@ -81,3 +81,38 @@ class AnalyticsOut(BaseModel):
     rag_drafts_generated: int
     rag_escalation_rate: float
     avg_rag_latency_ms: float
+
+
+class KBDocOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    filename: str
+    chunk_count: int
+    uploaded_by: int
+    created_at: datetime
+
+
+class SourceChunkOut(BaseModel):
+    source: str
+    chunk_index: int
+    distance: float
+    excerpt: str
+
+
+class DraftReplyOut(BaseModel):
+    ticket_id: int
+    draft_reply: str
+    escalated: bool
+    sources: list[SourceChunkOut]
+    latency_ms: float
+
+
+class RagLogOut(BaseModel):
+    id: int
+    ticket_id: int
+    draft_reply: str
+    escalated: bool
+    sources: list[SourceChunkOut]
+    latency_ms: float
+    created_at: datetime
