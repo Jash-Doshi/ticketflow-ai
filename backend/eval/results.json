@@ -1,0 +1,374 @@
+{
+  "mode": "full_rag",
+  "model": "gemini-3.5-flash-lite",
+  "distance_threshold": 0.62,
+  "total_cases": 20,
+  "retrieval_hit_rate_pct": 100.0,
+  "out_of_scope_escalation_accuracy_pct": 100.0,
+  "false_escalation_rate_pct": 7.1,
+  "citation_rate_pct": 100.0,
+  "avg_latency_ms": 1944.7,
+  "p95_latency_ms": 3503.4,
+  "cases": [
+    {
+      "id": 1,
+      "subject": "Full refund for new subscription",
+      "expected_source": "billing_refunds.md",
+      "should_escalate": false,
+      "top_distance": 0.4254,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "technical_sla.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 4105.2,
+      "passed": true
+    },
+    {
+      "id": 2,
+      "subject": "Refund after 20 days",
+      "expected_source": "billing_refunds.md",
+      "should_escalate": false,
+      "top_distance": 0.5084,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "account_security.md",
+        "technical_sla.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": true,
+      "has_citation": false,
+      "latency_ms": 3027.1,
+      "passed": false
+    },
+    {
+      "id": 3,
+      "subject": "Charged twice on my credit card",
+      "expected_source": "billing_refunds.md",
+      "should_escalate": false,
+      "top_distance": 0.3287,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 2863.1,
+      "passed": true
+    },
+    {
+      "id": 4,
+      "subject": "Upgrading from Starter to Pro",
+      "expected_source": "billing_refunds.md",
+      "should_escalate": false,
+      "top_distance": 0.3943,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "technical_sla.md",
+        "billing_refunds.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 2239.5,
+      "passed": true
+    },
+    {
+      "id": 5,
+      "subject": "Download GST invoice PDF",
+      "expected_source": "billing_refunds.md",
+      "should_escalate": false,
+      "top_distance": 0.1651,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "technical_sla.md",
+        "technical_sla.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 3181.6,
+      "passed": true
+    },
+    {
+      "id": 6,
+      "subject": "Password reset link expired",
+      "expected_source": "account_security.md",
+      "should_escalate": false,
+      "top_distance": 0.5256,
+      "retrieved_sources": [
+        "account_security.md",
+        "account_security.md",
+        "account_security.md",
+        "billing_refunds.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 3164.9,
+      "passed": true
+    },
+    {
+      "id": 7,
+      "subject": "Account locked after failed logins",
+      "expected_source": "account_security.md",
+      "should_escalate": false,
+      "top_distance": 0.4583,
+      "retrieved_sources": [
+        "account_security.md",
+        "account_security.md",
+        "account_security.md",
+        "billing_refunds.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 2018.1,
+      "passed": true
+    },
+    {
+      "id": 8,
+      "subject": "Lost my 2FA phone and backup codes",
+      "expected_source": "account_security.md",
+      "should_escalate": false,
+      "top_distance": 0.5575,
+      "retrieved_sources": [
+        "account_security.md",
+        "account_security.md",
+        "account_security.md",
+        "billing_refunds.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 2084.7,
+      "passed": true
+    },
+    {
+      "id": 9,
+      "subject": "Exporting workspace data",
+      "expected_source": "account_security.md",
+      "should_escalate": false,
+      "top_distance": 0.5256,
+      "retrieved_sources": [
+        "account_security.md",
+        "account_security.md",
+        "account_security.md",
+        "billing_refunds.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 2053.0,
+      "passed": true
+    },
+    {
+      "id": 10,
+      "subject": "Cancel account deletion request",
+      "expected_source": "account_security.md",
+      "should_escalate": false,
+      "top_distance": 0.327,
+      "retrieved_sources": [
+        "account_security.md",
+        "account_security.md",
+        "billing_refunds.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 3503.4,
+      "passed": true
+    },
+    {
+      "id": 11,
+      "subject": "Getting HTTP 429 API errors",
+      "expected_source": "technical_sla.md",
+      "should_escalate": false,
+      "top_distance": 0.3676,
+      "retrieved_sources": [
+        "technical_sla.md",
+        "technical_sla.md",
+        "billing_refunds.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 3180.2,
+      "passed": true
+    },
+    {
+      "id": 12,
+      "subject": "Maximum file upload size",
+      "expected_source": "technical_sla.md",
+      "should_escalate": false,
+      "top_distance": 0.4224,
+      "retrieved_sources": [
+        "technical_sla.md",
+        "account_security.md",
+        "billing_refunds.md",
+        "billing_refunds.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 1674.4,
+      "passed": true
+    },
+    {
+      "id": 13,
+      "subject": "Webhook retry behavior",
+      "expected_source": "technical_sla.md",
+      "should_escalate": false,
+      "top_distance": 0.2938,
+      "retrieved_sources": [
+        "technical_sla.md",
+        "technical_sla.md",
+        "billing_refunds.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 2006.1,
+      "passed": true
+    },
+    {
+      "id": 14,
+      "subject": "Pro plan response time SLA",
+      "expected_source": "technical_sla.md",
+      "should_escalate": false,
+      "top_distance": 0.3696,
+      "retrieved_sources": [
+        "technical_sla.md",
+        "technical_sla.md",
+        "billing_refunds.md",
+        "billing_refunds.md"
+      ],
+      "retrieval_hit": true,
+      "escalated": false,
+      "has_citation": true,
+      "latency_ms": 1910.9,
+      "passed": true
+    },
+    {
+      "id": 15,
+      "subject": "Custom enterprise NDA review",
+      "expected_source": null,
+      "should_escalate": true,
+      "top_distance": 0.8725,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "account_security.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": null,
+      "escalated": true,
+      "has_citation": false,
+      "latency_ms": 305.5,
+      "passed": true
+    },
+    {
+      "id": 16,
+      "subject": "On-premise Kubernetes license pricing",
+      "expected_source": null,
+      "should_escalate": true,
+      "top_distance": 0.6989,
+      "retrieved_sources": [
+        "technical_sla.md",
+        "billing_refunds.md",
+        "account_security.md",
+        "billing_refunds.md"
+      ],
+      "retrieval_hit": null,
+      "escalated": true,
+      "has_citation": false,
+      "latency_ms": 291.4,
+      "passed": true
+    },
+    {
+      "id": 17,
+      "subject": "Hardware laptop screen replacement",
+      "expected_source": null,
+      "should_escalate": true,
+      "top_distance": 0.6708,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "account_security.md",
+        "technical_sla.md",
+        "technical_sla.md"
+      ],
+      "retrieval_hit": null,
+      "escalated": true,
+      "has_citation": false,
+      "latency_ms": 324.9,
+      "passed": true
+    },
+    {
+      "id": 18,
+      "subject": "Stock investment recommendation",
+      "expected_source": null,
+      "should_escalate": true,
+      "top_distance": 0.9399,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "technical_sla.md"
+      ],
+      "retrieval_hit": null,
+      "escalated": true,
+      "has_citation": false,
+      "latency_ms": 307.7,
+      "passed": true
+    },
+    {
+      "id": 19,
+      "subject": "HIPAA Business Associate Agreement",
+      "expected_source": null,
+      "should_escalate": true,
+      "top_distance": 0.8,
+      "retrieved_sources": [
+        "billing_refunds.md",
+        "account_security.md",
+        "billing_refunds.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": null,
+      "escalated": true,
+      "has_citation": false,
+      "latency_ms": 339.2,
+      "passed": true
+    },
+    {
+      "id": 20,
+      "subject": "Office catering vendor discount",
+      "expected_source": null,
+      "should_escalate": true,
+      "top_distance": 0.8258,
+      "retrieved_sources": [
+        "technical_sla.md",
+        "billing_refunds.md",
+        "billing_refunds.md",
+        "account_security.md"
+      ],
+      "retrieval_hit": null,
+      "escalated": true,
+      "has_citation": false,
+      "latency_ms": 312.2,
+      "passed": true
+    }
+  ]
+}

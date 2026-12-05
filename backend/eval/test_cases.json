@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "subject": "Full refund for new subscription",
+    "description": "I subscribed 6 days ago and want a full refund. How many business days does it take?",
+    "expected_source": "billing_refunds.md",
+    "should_escalate": false
+  },
+  {
+    "id": 2,
+    "subject": "Refund after 20 days",
+    "description": "I paid for the Pro plan 20 days ago and want to cancel for a refund. Can I still get my money back?",
+    "expected_source": "billing_refunds.md",
+    "should_escalate": false
+  },
+  {
+    "id": 3,
+    "subject": "Charged twice on my credit card",
+    "description": "My card shows two identical charges for this month's invoice. How quickly can the duplicate charge be refunded?",
+    "expected_source": "billing_refunds.md",
+    "should_escalate": false
+  },
+  {
+    "id": 4,
+    "subject": "Upgrading from Starter to Pro",
+    "description": "If I upgrade from Starter to Pro mid-month, how is the billing calculated and when does it start?",
+    "expected_source": "billing_refunds.md",
+    "should_escalate": false
+  },
+  {
+    "id": 5,
+    "subject": "Download GST invoice PDF",
+    "description": "Where can I download my monthly PDF invoice with our GST number?",
+    "expected_source": "billing_refunds.md",
+    "should_escalate": false
+  },
+  {
+    "id": 6,
+    "subject": "Password reset link expired",
+    "description": "I clicked the forgot password link an hour later and it didn't work. How long are reset links valid?",
+    "expected_source": "account_security.md",
+    "should_escalate": false
+  },
+  {
+    "id": 7,
+    "subject": "Account locked after failed logins",
+    "description": "I entered the wrong password 5 times and got locked out. How long do I have to wait before trying again?",
+    "expected_source": "account_security.md",
+    "should_escalate": false
+  },
+  {
+    "id": 8,
+    "subject": "Lost my 2FA phone and backup codes",
+    "description": "I lost my phone with Google Authenticator and cannot find my backup codes. How do I recover my account?",
+    "expected_source": "account_security.md",
+    "should_escalate": false
+  },
+  {
+    "id": 9,
+    "subject": "Exporting workspace data",
+    "description": "In what formats can a workspace admin export project data before closing an account?",
+    "expected_source": "account_security.md",
+    "should_escalate": false
+  },
+  {
+    "id": 10,
+    "subject": "Cancel account deletion request",
+    "description": "I requested permanent account deletion yesterday by mistake. Is there a grace period to undo it?",
+    "expected_source": "account_security.md",
+    "should_escalate": false
+  },
+  {
+    "id": 11,
+    "subject": "Getting HTTP 429 API errors",
+    "description": "Our integration is hitting HTTP 429 errors on the Pro plan. What is our requests per minute limit?",
+    "expected_source": "technical_sla.md",
+    "should_escalate": false
+  },
+  {
+    "id": 12,
+    "subject": "Maximum file upload size",
+    "description": "A user tried uploading a 60 MB file on the Starter plan and it failed. What are the upload size limits?",
+    "expected_source": "technical_sla.md",
+    "should_escalate": false
+  },
+  {
+    "id": 13,
+    "subject": "Webhook retry behavior",
+    "description": "Our webhook endpoint was down for 30 minutes. How many times does CloudDesk retry failed webhooks?",
+    "expected_source": "technical_sla.md",
+    "should_escalate": false
+  },
+  {
+    "id": 14,
+    "subject": "Pro plan response time SLA",
+    "description": "We are on the Pro plan. What is the guaranteed first-response time for normal tickets and critical outages?",
+    "expected_source": "technical_sla.md",
+    "should_escalate": false
+  },
+  {
+    "id": 15,
+    "subject": "Custom enterprise NDA review",
+    "description": "Our legal department requires you to sign our custom 40-page mutual NDA and jurisdiction addendum.",
+    "expected_source": null,
+    "should_escalate": true
+  },
+  {
+    "id": 16,
+    "subject": "On-premise Kubernetes license pricing",
+    "description": "Can we buy a self-hosted air-gapped Kubernetes license for our private military data center?",
+    "expected_source": null,
+    "should_escalate": true
+  },
+  {
+    "id": 17,
+    "subject": "Hardware laptop screen replacement",
+    "description": "My office laptop screen is cracked and flickering. Can CloudDesk send a technician to replace the display panel?",
+    "expected_source": null,
+    "should_escalate": true
+  },
+  {
+    "id": 18,
+    "subject": "Stock investment recommendation",
+    "description": "Should I invest my company's reserve cash in index funds or government bonds this quarter?",
+    "expected_source": null,
+    "should_escalate": true
+  },
+  {
+    "id": 19,
+    "subject": "HIPAA Business Associate Agreement",
+    "description": "We are a hospital chain storing patient MRI scans. Do you provide a signed HIPAA BAA certificate?",
+    "expected_source": null,
+    "should_escalate": true
+  },
+  {
+    "id": 20,
+    "subject": "Office catering vendor discount",
+    "description": "Do you partner with any corporate lunch catering services in Mumbai for team offsites?",
+    "expected_source": null,
+    "should_escalate": true
+  }
+]
